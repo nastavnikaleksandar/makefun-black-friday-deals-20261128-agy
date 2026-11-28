@@ -1,0 +1,266 @@
+/* Black Friday Deal Finder — warm paper, deep evergreen, one bright accent. */
+:root {
+  --paper: #fbf7ef;
+  --ink: #1d2a22;
+  --muted: #5d6b60;
+  --line: #e0d9c9;
+  --card: #ffffff;
+  --green: #1f4d33;
+  --green-soft: #e7efe6;
+  --accent: #c2410c;
+  --accent-soft: #fbe9dd;
+  --shadow: 0 1px 2px rgba(29, 42, 34, 0.06), 0 6px 18px rgba(29, 42, 34, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+/* Author display rules (.grid/.controls) would otherwise beat the UA
+   [hidden]{display:none}; make the hidden attribute authoritative. */
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  background: var(--green);
+  color: #f4f1e6;
+  padding: 1.1rem 1.25rem;
+  text-align: center;
+  border-bottom: 3px solid #163a26;
+}
+header a {
+  color: inherit;
+  text-decoration: none;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+header a:focus-visible { outline: 2px solid #f4f1e6; outline-offset: 3px; }
+
+main { padding: 1.25rem; max-width: 1180px; margin: 0 auto; }
+
+/* ---- Controls ---- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.9rem;
+  background: var(--green-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+}
+.controls input,
+.controls select {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  min-height: 2.4rem;
+}
+.controls input { flex: 1 1 220px; min-width: 160px; }
+.controls select { flex: 0 1 auto; cursor: pointer; }
+.controls input:focus-visible,
+.controls select:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+
+/* ---- Grid ---- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1rem;
+}
+
+/* ---- Card ---- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.1rem 1.1rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.card .title {
+  font-size: 1.15rem;
+  line-height: 1.25;
+  margin: 0 0 0.1rem;
+  font-weight: 700;
+}
+.card .retailer {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.card .price {
+  margin: 0.25rem 0 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.card .price .sale {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.card .price .regular {
+  text-decoration: line-through;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.card .price .discount {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+.card .checked {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.card .store-btn {
+  margin-top: 0.55rem;
+  display: inline-block;
+  text-align: center;
+  background: var(--green);
+  color: #fff;
+  text-decoration: none;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+.card .store-btn:hover { background: #163a26; }
+.card .store-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.card .detail-link {
+  align-self: flex-start;
+  margin-top: 0.35rem;
+  color: var(--green);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.card .detail-link:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+/* ---- Detail ---- */
+.detail {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.5rem 1.6rem;
+  box-shadow: var(--shadow);
+}
+.detail .title { font-size: 1.7rem; line-height: 1.2; margin: 0 0 0.4rem; }
+.detail .retailer {
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.detail .price {
+  margin: 0 0 0.6rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.detail .price .sale { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+.detail .price .regular { text-decoration: line-through; color: var(--muted); }
+.detail .price .discount {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+.detail .checked { margin: 0 0 0.9rem; font-size: 0.82rem; color: var(--muted); }
+.detail .evidence {
+  margin: 0 0 1.1rem;
+  font-size: 1rem;
+  color: var(--ink);
+  border-left: 3px solid var(--green);
+  padding-left: 0.9rem;
+}
+.detail .store-btn,
+.detail .source-link {
+  display: inline-block;
+  text-decoration: none;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  margin-right: 0.5rem;
+}
+.detail .store-btn { background: var(--green); color: #fff; }
+.detail .store-btn:hover { background: #163a26; }
+.detail .source-link { background: var(--green-soft); color: var(--green); border: 1px solid var(--line); }
+.detail .source-link:hover { background: #dbe7d8; }
+.detail .back {
+  display: block;
+  margin-top: 1.1rem;
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: none;
+}
+.detail .back:hover { text-decoration: underline; }
+
+/* ---- Empty ---- */
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  font-size: 1.05rem;
+  padding: 2.5rem 1rem;
+  background: var(--card);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 1.5rem 1rem 2rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+/* ---- Responsive ---- */
+@media (max-width: 640px) {
+  header a { font-size: 1.3rem; }
+  main { padding: 0.85rem; }
+  .controls { flex-direction: column; align-items: stretch; }
+  .controls input,
+  .controls select { width: 100%; flex: 1 1 auto; }
+  .grid { grid-template-columns: 1fr; }
+  .detail { padding: 1.1rem 1.1rem; }
+  .detail .title { font-size: 1.4rem; }
+}
